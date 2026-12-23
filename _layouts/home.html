@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>Reading notes</h1>
+  <p>{{ site.description | escape }}</p>
+</section>
+<div class="prose">{{ content }}</div>
+<ul class="post-list" aria-label="Reading notes">
+  {% for post in site.posts %}
+  <li>
+    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+  </li>
+  {% endfor %}
+</ul>
